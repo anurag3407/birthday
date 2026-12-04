@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #ffd6e0;
+  --color-peach: #ffe5d0;
+  --color-lavender: #e4d9ff;
+  --color-mint: #d7f5e9;
+  --color-butter: #fff3c4;
+  --color-ink: #5b3a55;
+  --color-rose: #ff6fa3;
+  --color-cream: #fff9f5;
+}
+
+@theme inline {
+  --font-display: var(--font-fredoka);
+  --font-hand: var(--font-caveat);
+  --font-body: var(--font-nunito);
+}
+
+html {
+  background: var(--color-cream);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* soft paper grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-rose);
+  color: white;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- little looping animations ---------- */
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(24px); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.85); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1deg); }
+  25% { transform: scaleY(1.12) scaleX(0.92) rotate(2deg); }
+  50% { transform: scaleY(0.94) scaleX(1.05) rotate(-2deg); }
+  75% { transform: scaleY(1.08) scaleX(0.96) rotate(1deg); }
+}
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--o, 0.5); }
+  90% { opacity: var(--o, 0.5); }
+  100% { transform: translateY(-115vh) rotate(var(--r, 20deg)); opacity: 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-bob { animation: bob 5s ease-in-out infinite; }
+.animate-drift { animation: drift 9s ease-in-out infinite; }
+.animate-twinkle { animation: twinkle 1.6s ease-in-out infinite; }
+.animate-flicker { animation: flicker 0.9s ease-in-out infinite; transform-origin: 50% 100%; }
+.animate-nudge { animation: nudge 1.6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin 4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob,
+  .animate-drift,
+  .animate-twinkle,
+  .animate-nudge,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
+
+/* lined letter paper */
+.paper-lines {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(90deg, transparent 52px, rgba(255, 111, 163, 0.35) 52px, rgba(255, 111, 163, 0.35) 54px, transparent 54px),
+    repeating-linear-gradient(transparent, transparent 39px, rgba(91, 58, 85, 0.12) 39px, rgba(91, 58, 85, 0.12) 40px);
+}
+
+.text-outline {
+  text-shadow:
+    0 4px 0 #fff,
+    0 8px 24px rgba(255, 111, 163, 0.35);
+}
